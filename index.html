@@ -23,7 +23,7 @@
     }
 
     img {
-      width: 300px;
+      width: 300px;        /* laptop default */
       max-width: 80vw;
       border-radius: 15px;
       margin-bottom: 24px;
@@ -42,8 +42,8 @@
       border: none;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 18px;
-      padding: 12px 30px;
+      font-size: 18px;     /* laptop default */
+      padding: 12px 30px;  /* laptop default */
       transition: all 0.2s ease;
     }
 
@@ -66,12 +66,32 @@
       background-color: #9370db;
       color: white;
     }
+
+    /* 📱 Bigger layout on phones (keeps laptop the same) */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 28px;
+      }
+
+      img {
+        width: 90vw; /* bigger on phone */
+        max-width: 520px;
+      }
+
+      button {
+        font-size: 22px;
+        padding: 16px 40px;
+      }
+
+      .buttons {
+        gap: 16px;
+      }
+    }
   </style>
 </head>
 
 <body>
-
-  <h1>Alex, will you be my valentine? 💜</h1>
+  <h1>Alex, Will you be my valentine? 💜</h1>
 
   <img id="mainImage" src="IMG_0299.JPG" alt="Cute Picture">
 
@@ -104,8 +124,7 @@
     }
 
     noBtn.addEventListener("click", () => {
-
-      // First No click → change image
+      // First No click → change image (fade)
       if (firstNoClick) {
         image.style.opacity = 0;
         setTimeout(() => {
@@ -115,40 +134,36 @@
         firstNoClick = false;
       }
 
-      // Yes grows
+      // Yes grows (layout reflows)
       yesFont += 6;
       yesPadY += 4;
       yesPadX += 8;
 
-      // No shrinks
+      // No shrinks more and more
       if (noFont > 2) {
         noFont -= 3;
-        noPadY -= 3;
-        noPadX -= 6;
+        noPadY = Math.max(2, noPadY - 3);
+        noPadX = Math.max(4, noPadX - 6);
       }
 
       applySizes();
     });
 
     yesBtn.addEventListener("click", () => {
-
-      // Change image first with fade
+      // Change image first (fade), then popup
       image.style.opacity = 0;
 
       setTimeout(() => {
         image.src = "IMG_0321.JPG";
         image.style.opacity = 1;
 
-        // Popup after image visibly changes
         setTimeout(() => {
           alert("YAYYY!! 💜✨");
         }, 300);
-
       }, 200);
     });
 
     applySizes();
   </script>
-
 </body>
 </html>

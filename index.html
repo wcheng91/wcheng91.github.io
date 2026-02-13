@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background-color: #f3e8ff;
+      text-align: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      margin: 0 0 20px 0;
+      color: #6a0dad;
+    }
+
+    img {
+      width: 300px;
+      max-width: 80vw;
+      border-radius: 15px;
+      margin-bottom: 24px;
+      transition: opacity 0.3s ease;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      padding: 12px 30px;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(106, 13, 173, 0.35);
+      filter: brightness(1.05);
+    }
+
+    button:focus {
+      outline: none;
+    }
+
+    .yes {
+      background-color: #8a2be2;
+      color: white;
+    }
+
+    .no {
+      background-color: #9370db;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Alex, will you be my valentine? 💜</h1>
+
+  <img id="mainImage" src="IMG_0299.JPG" alt="Cute Picture">
+
+  <div class="buttons">
+    <button class="yes" id="yesBtn">Yes 💘</button>
+    <button class="no" id="noBtn">No 💔</button>
+  </div>
+
+  <script>
+    let yesFont = 18;
+    let yesPadY = 12;
+    let yesPadX = 30;
+
+    let noFont = 18;
+    let noPadY = 12;
+    let noPadX = 30;
+
+    let firstNoClick = true;
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const image  = document.getElementById("mainImage");
+
+    function applySizes() {
+      yesBtn.style.fontSize = yesFont + "px";
+      yesBtn.style.padding = yesPadY + "px " + yesPadX + "px";
+
+      noBtn.style.fontSize = noFont + "px";
+      noBtn.style.padding = noPadY + "px " + noPadX + "px";
+    }
+
+    noBtn.addEventListener("click", () => {
+
+      // First No click → change image
+      if (firstNoClick) {
+        image.style.opacity = 0;
+        setTimeout(() => {
+          image.src = "IMG_0310.JPG";
+          image.style.opacity = 1;
+        }, 200);
+        firstNoClick = false;
+      }
+
+      // Yes grows
+      yesFont += 6;
+      yesPadY += 4;
+      yesPadX += 8;
+
+      // No shrinks
+      if (noFont > 2) {
+        noFont -= 3;
+        noPadY -= 3;
+        noPadX -= 6;
+      }
+
+      applySizes();
+    });
+
+    yesBtn.addEventListener("click", () => {
+
+      // Change image first with fade
+      image.style.opacity = 0;
+
+      setTimeout(() => {
+        image.src = "IMG_0321.JPG";
+        image.style.opacity = 1;
+
+        // Popup after image visibly changes
+        setTimeout(() => {
+          alert("YAYYY!! 💜✨");
+        }, 300);
+
+      }, 200);
+    });
+
+    applySizes();
+  </script>
+
+</body>
+</html>
